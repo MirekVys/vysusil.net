@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bikepacking Consultations | Miroslav Vysusil</title>
+    <meta name="description" content="One-to-one bikepacking consultations: bike selection, first multi-day routes, Bohemia Divide and Tour Aotearoa. First conversation free.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #2a2a2a;
+            background-color: #fafafa;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 32px;
+        }
+        h2 {
+            color: #111;
+            font-size: 1.4em;
+            margin-top: 48px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        p { margin-bottom: 14px; }
+        ul {
+            padding-left: 0;
+            list-style: none;
+        }
+        li {
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        li:last-child { border-bottom: none; }
+        li strong {
+            color: #111;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .hero-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 24px 0 32px;
+        }
+        .hero-photos img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+        }
+        .photo-caption {
+            font-size: 0.85em;
+            color: #888;
+            text-align: center;
+            margin-top: 6px;
+        }
+        .book-block {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            background: #fff;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #e5e5e5;
+            margin: 16px 0;
+        }
+        .book-cover {
+            width: 140px;
+            flex-shrink: 0;
+        }
+        .book-cover img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .book-info p { margin-bottom: 10px; }
+        .book-info .book-title {
+            font-weight: 700;
+            color: #111;
+            font-size: 1.1em;
+            margin-bottom: 4px;
+        }
+        .steps {
+            counter-reset: step;
+            padding-left: 0;
+            list-style: none;
+        }
+        .steps li {
+            counter-increment: step;
+            padding-left: 48px;
+            position: relative;
+            border-bottom: none;
+            padding-bottom: 16px;
+        }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 32px;
+            height: 32px;
+            background: #111;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95em;
+        }
+        .contact-box {
+            background: #f4f8fb;
+            padding: 24px;
+            border-left: 4px solid #0070f3;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .contact-box p { margin-bottom: 8px; }
+        .contact-box a {
+            color: #0070f3;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+        .contact-box a:hover { text-decoration: underline; }
+        footer {
+            margin-top: 64px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e5e5;
+            color: #888;
+            font-size: 0.85em;
+            text-align: center;
+        }
+        footer a { color: #666; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 540px) {
+            .hero-photos { grid-template-columns: 1fr; }
+            .book-block { flex-direction: column; text-align: center; }
+            .book-cover { width: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1>Need a Hand With Your Own Setup?</h1>
+        <p class="subtitle">One-to-one bikepacking consultations. First conversation is free.</p>
+
+        <div class="hero-photos">
+            <div>
+                <img src="img/Bluff1200.jpg" alt="Bluff signpost at the southern end of New Zealand">
+                <div class="photo-caption">Bluff, the end of Tour Aotearoa. 3,000 km from the start.</div>
+            </div>
+            <div>
+                <img src="img/Kocour1200.jpg" alt="Bohemia Divide finish at Kocour brewery, Varnsdorf">
+                <div class="photo-caption">Bohemia Divide finish, Kocour brewery, Varnsdorf.</div>
+            </div>
+        </div>
+
+        <h2>About Me</h2>
+        <p>I'm Miroslav Vysusil, IT consultant based in Prague. I've completed Bohemia Divide three times and Tour Aotearoa once (35 days, 3,000 km across New Zealand). I ride year-round, service my own bikes, and started bikepacking when a friend invited me to try Bohemia Divide.</p>
+        <p>I'm not a coach by training. I'm someone who's done these routes and learned, often the hard way, what works and what doesn't. If you're trying to figure out the same things for your first multi-day trip, I can save you a lot of time.</p>
+
+        <h2>What I Help With</h2>
+        <ul>
+            <li>
+                <strong>Bike and gear selection</strong>
+                Picking a first bike, what gear actually matters, what to leave at home. I'll look at what you already have and tell you what you actually need to add, or if you can start with what's in the garage.
+            </li>
+            <li>
+                <strong>Getting started with bikepacking</strong>
+                Your first multi-day route. How to plan it, how to prepare physically and logistically, what to expect in the first few days.
+            </li>
+            <li>
+                <strong>Bohemia Divide or Tour Aotearoa</strong>
+                Specific advice for these two routes. Route planning, logistics, flying with a bike to New Zealand, what each section is actually like.
+            </li>
+        </ul>
+
+        <h2>How It Works</h2>
+        <ul class="steps">
+            <li>
+                <strong>Email me your question or situation.</strong>
+                A few sentences is enough. Where you are now, what you're trying to do.
+            </li>
+            <li>
+                <strong>I'll reply within a few days.</strong>
+                If the answer is short, I'll just write it. If it makes sense to talk, we'll set up a call (Zoom or similar, in English).
+            </li>
+            <li>
+                <strong>First conversation is free.</strong>
+                If you want more in-depth follow-up after that, we can agree on next steps.
+            </li>
+        </ul>
+
+        <h2>Read the Book</h2>
+        <div class="book-block">
+            <div class="book-cover">
+                <img src="img/cover.jpg" alt="How to Become a Bikepacker book cover">
+            </div>
+            <div class="book-info">
+                <p class="book-title">How to Become a Bikepacker</p>
+                <p>A practical guide to self-supported cycling. Built around two real routes (Bohemia Divide and Tour Aotearoa) and the mistakes I made on the way.</p>
+                <p>Available on Amazon Kindle. Paperback to follow.</p>
+            </div>
+        </div>
+
+        <h2>Contact</h2>
+        <div class="contact-box">
+            <p>Send me your question and I'll get back to you.</p>
+            <p><a href="mailto:bikepacking@vysusil.net">bikepacking@vysusil.net</a></p>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Miroslav Vysusil &middot; <a href="https://vysusil.net">vysusil.net</a></p>
+        </footer>
+
+    </div>
+</body>
+</html>
