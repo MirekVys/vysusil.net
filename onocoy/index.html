@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>onocoy — otevřená síť GNSS referenčních stanic · Miroslav Vysušil, ambasador CEE</title>
+<meta name="description" content="onocoy je nezisková, decentralizovaná síť GNSS referenčních stanic. Informace o síti, ambasadorství pro region CEE a možnostech spolupráce s univerzitami.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1A2440;
+    --navy-2:#21295C;
+    --teal:#1C7293;
+    --signal:#2E9E6B;
+    --ink:#1A2233;
+    --mute:#5B6472;
+    --paper:#F5F7F9;
+    --line:#D8E0E6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    font-size:17px;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  /* ---- stream bar ---- */
+  .streambar{
+    background:var(--navy);
+    color:#8FA6B8;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:8px 20px;
+    letter-spacing:.03em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .streambar b{color:#CBD9E4;font-weight:500}
+  .streambar .ok{color:var(--signal)}
+
+  /* ---- hero ---- */
+  header.hero{
+    background:
+      linear-gradient(rgba(26,36,64,.96),rgba(26,36,64,.96)),
+      repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(143,166,184,.25) 47px,rgba(143,166,184,.25) 48px),
+      repeating-linear-gradient(90deg,transparent,transparent 47px,rgba(143,166,184,.25) 47px,rgba(143,166,184,.25) 48px),
+      var(--navy);
+    color:#fff;
+    padding:88px 20px 72px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  .hero .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:#7FB2C8;letter-spacing:.28em;text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:'Spectral',serif;
+    font-weight:600;
+    font-size:clamp(30px,5vw,46px);
+    line-height:1.16;
+    max-width:760px;
+  }
+  .hero p.lede{
+    margin-top:22px;font-size:18px;color:#C4D2DD;max-width:640px;
+  }
+  .stats{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:44px;
+    border-top:1px solid rgba(143,166,184,.35);
+  }
+  .stat{
+    padding:18px 34px 0 0;margin-right:34px;
+  }
+  .stat .n{
+    font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:500;color:#fff;
+  }
+  .stat .l{font-size:12.5px;color:#8FA6B8;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+
+  /* ---- sections ---- */
+  main{padding:0 20px}
+  section{max-width:880px;margin:0 auto;padding:64px 0 8px}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;color:var(--teal);letter-spacing:.22em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .tag::before{content:"";display:inline-block;width:22px;height:1px;background:var(--teal)}
+  h2{
+    font-family:'Spectral',serif;font-weight:600;font-size:30px;color:var(--navy-2);
+    margin-bottom:18px;line-height:1.2;
+  }
+  section p{max-width:700px;margin-bottom:14px}
+  section p b{font-weight:600;color:var(--navy-2)}
+  .facts{
+    margin:22px 0 8px;border-left:2px solid var(--line);padding-left:20px;
+    font-size:15.5px;color:var(--mute);
+  }
+  .facts li{list-style:none;margin-bottom:6px}
+  .facts .mono{color:var(--teal);font-size:14px;margin-right:8px}
+
+  /* offer cards */
+  .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:26px 0 8px}
+  .offer{
+    background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px;
+  }
+  .offer h3{
+    font-family:'Spectral',serif;font-size:19px;font-weight:600;color:var(--navy-2);margin-bottom:8px;
+  }
+  .offer p{font-size:15px;color:var(--mute);margin:0}
+
+  .note{
+    background:#EDF3F6;border-radius:6px;padding:16px 20px;font-size:15px;color:var(--mute);
+    max-width:700px;margin-top:20px;
+  }
+
+  /* stations */
+  .stations{
+    font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--mute);
+    margin-top:16px;line-height:2;
+  }
+  .stations span{white-space:nowrap;margin-right:18px}
+  .stations .dot{color:var(--signal)}
+
+  /* contact */
+  .contact-card{
+    background:var(--navy);color:#fff;border-radius:8px;padding:36px;margin:26px 0 0;
+  }
+  .contact-card .name{font-family:'Spectral',serif;font-size:23px;font-weight:600}
+  .contact-card .role{color:#8FA6B8;font-size:14.5px;margin-top:4px}
+  .contact-card .lines{margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:2}
+  .contact-card a{color:#7FB2C8;text-decoration:none;border-bottom:1px solid rgba(127,178,200,.4)}
+  .contact-card a:hover,.contact-card a:focus{color:#fff;border-color:#fff}
+  a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+  footer{
+    max-width:880px;margin:0 auto;padding:40px 0 48px;
+    font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:64px;
+  }
+  footer .mono{font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="streambar mono" aria-hidden="true">
+  NTRIP <span class="ok">●</span> RTCM3.3 &nbsp;·&nbsp; <b>onocoy</b> caster &nbsp;·&nbsp; 7 800+ stanic &nbsp;·&nbsp; 168 zemí &nbsp;·&nbsp; CZ 40+ &nbsp;·&nbsp; GPS+GAL+GLO+BDS
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">onocoy · ambasadorství CEE</div>
+    <h1>Otevřená, komunitně provozovaná síť GNSS referenčních stanic</h1>
+    <p class="lede">onocoy je nezisková decentralizovaná síť permanentních stanic, která poskytuje korekční data v centimetrové přesnosti na otevřených standardech. Tato stránka shrnuje základní informace o síti, o roli ambasadora pro střední a východní Evropu a o možnostech spolupráce s univerzitami.</p>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><div class="n">7 800+</div><div class="l">stanic ve světě</div></div>
+      <div class="stat" role="listitem"><div class="n">168</div><div class="l">zemí</div></div>
+      <div class="stat" role="listitem"><div class="n">40+</div><div class="l">stanic v ČR</div></div>
+      <div class="stat" role="listitem"><div class="n">11</div><div class="l">provozuji sám</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="sit">
+    <div class="tag">Síť</div>
+    <h2>Co je onocoy</h2>
+    <p>onocoy je decentralizovaná síť permanentních GNSS referenčních stanic provozovaná komunitou nezávislých operátorů. Stanice streamují surová pozorování přes standardní protokoly <b>NTRIP / RTCM3</b>; síť je <b>hardware-agnostická</b> a podporuje všechny hlavní konstelace (GPS, Galileo, GLONASS, BeiDou).</p>
+    <p>Síť spravuje <b>nezisková asociace podle švýcarského práva</b>. Data i standardy jsou otevřené: připojit se může jakýkoli přijímač schopný RINEX 3.x a jakýkoli standardní caster. V roce 2023 získal projekt grant Agentury EU pro kosmický program (EUSPA).</p>
+    <ul class="facts">
+      <li><span class="mono">PŘESNOST</span>RTK korekce s přesností 1 cm + 1 ppm</li>
+      <li><span class="mono">POKRYTÍ</span>hustá síť ve střední a západní Evropě, rychlý růst</li>
+      <li><span class="mono">VYUŽITÍ</span>přesné zemědělství · UAV · geodézie · robotika · monitoring</li>
+    </ul>
+  </section>
+
+  <section id="ambasador">
+    <div class="tag">Ambasadorství</div>
+    <h2>Role ambasadora pro region CEE</h2>
+    <p>Jako ambasador onocoy pro Česko a střední Evropu propojuji síť s akademickými institucemi, výzkumnými pracovišti a provozovateli infrastruktury v regionu. Sám provozuji <b>11 referenčních stanic</b> v České republice, takže síť znám z praxe provozovatele, ne jen z dokumentace.</p>
+    <p>Náplní role je otevírat spolupráci: studentská témata a výzkum nad daty sítě, výměna zkušeností s provozem stanic a rozšiřování pokrytí v méně obsloužených oblastech.</p>
+    <div class="stations" aria-label="Moje stanice v ČR">
+      <span><span class="dot">●</span> Úvaly</span>
+      <span><span class="dot">●</span> Únětice</span>
+      <span><span class="dot">●</span> Mělník</span>
+      <span><span class="dot">●</span> Blansko</span>
+      <span><span class="dot">●</span> Tasovice</span>
+      <span><span class="dot">●</span> Slavče</span>
+      <span><span class="dot">●</span> Náchod</span>
+      <span><span class="dot">●</span> Františkov</span>
+      <span><span class="dot">●</span> Pardubice</span>
+      <span><span class="dot">●</span> Chomutov</span>
+      <span>…</span>
+    </div>
+  </section>
+
+  <section id="univerzity">
+    <div class="tag">Pro univerzity</div>
+    <h2>Co síť nabízí akademickému pracovišti</h2>
+    <p>onocoy je velký, reálný a heterogenní soubor GNSS dat. Pro výuku a výzkum je zajímavý právě tím, čím se liší od uzavřených komerčních sítí: otevřeností, rozmanitostí hardwaru a mezinárodním rozsahem.</p>
+    <div class="offers">
+      <div class="offer">
+        <h3>Studentská témata</h3>
+        <p>Bakalářské, diplomové i doktorské práce nad reálnými daty: kvalita heterogenních stanic, přesnost určení polohy, porovnání sítí a služeb.</p>
+      </div>
+      <div class="offer">
+        <h3>Data pro výzkum</h3>
+        <p>RINEX data lze pro akademické účely poskytnout na základě dohody o sdílení dat s onocoy. Podmínky jsou předmětem domluvy; akademické využití není vázáno na komerční službu.</p>
+      </div>
+      <div class="offer">
+        <h3>Výuka</h3>
+        <p>Živá síť jako podklad pro předměty GNSS, geomatiky a GIS namísto syntetických učebnicových příkladů.</p>
+      </div>
+    </div>
+    <div class="note">Rozumný první krok je malý: jedno studentské téma nebo jeden pilotní dataset. Bez závazků nad rámec pilotu.</div>
+  </section>
+
+  <section id="kontakt">
+    <div class="tag">Kontakt</div>
+    <h2>Ozvěte se</h2>
+    <p>Rád síť představím, ukážu živou stanici nebo probereme, jestli by některý směr dával smysl pro vaše pracoviště.</p>
+    <div class="contact-card">
+      <div class="name">Miroslav Vysušil</div>
+      <div class="role">provozovatel stanic onocoy · ambasador onocoy pro region CEE</div>
+      <div class="lines">
+        <a href="mailto:onocoy@vysusil.net">onocoy@vysusil.net</a><br>
+        <a href="tel:+420602686832">+420 602 686 832</a><br>
+        <a href="https://www.onocoy.com" rel="noopener">onocoy.com</a> · <a href="https://docs.onocoy.com" rel="noopener">docs.onocoy.com</a> · <a href="https://console.onocoy.com/explorer" rel="noopener">console.onocoy.com/explorer</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="mono">50.0°N 14.4°E · Česká republika</span><br>
+  Tato stránka je osobní stránkou ambasadora; oficiální informace o síti najdete na onocoy.com. Uvedené počty stanic odpovídají stavu k polovině roku 2026.
+</footer>
+
+</body>
+</html>
